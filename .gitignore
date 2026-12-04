@@ -1,0 +1,16 @@
+# 비밀 값 (API 키, DB 비밀번호) - 절대 올리지 않음
+src/main/resources/config-local.properties
+
+# Maven 빌드 결과
+target/
+
+# Eclipse 설정 (각자 Import 할 때 다시 생성됨)
+.settings/
+.classpath
+.project
+.metadata/
+
+# 기타
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+</main>
+<footer class="site-footer py-4 mt-5">
+  <div class="container small d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><span class="brand">여행노트</span> · 국내 여행 정보 및 일정 관리 서비스</span>
+    <span>관광 데이터 출처: 한국관광공사 TourAPI 4.0 (공공데이터포털)</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

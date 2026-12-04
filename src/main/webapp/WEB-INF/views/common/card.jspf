@@ -1,0 +1,32 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- 이클립스가 이 조각 파일만 따로 검사할 때도 c:, fn: 태그를 알 수 있도록 선언 (포함하는 JSP와 같은 선언이라 충돌 없음) --%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- 관광지 카드 1개. 사용 전 c:forEach 의 var 를 "item" 으로 지정할 것 --%>
+<div class="card h-100 shadow-sm attraction-card">
+  <a href="${ctx}/attraction/detail?id=${item.contentId}">
+    <c:choose>
+      <c:when test="${not empty item.firstImage}">
+        <img src="${fn:escapeXml(item.firstImage)}" class="card-img-top" alt="${fn:escapeXml(item.title)}" loading="lazy">
+      </c:when>
+      <c:otherwise>
+        <div class="card-img-top no-image"><i class="bi bi-image"></i></div>
+      </c:otherwise>
+    </c:choose>
+  </a>
+  <div class="card-body">
+    <div class="mb-1">
+      <span class="badge text-bg-primary">${item.areaName}</span>
+      <span class="badge text-bg-secondary">${item.typeName}</span>
+      <c:if test="${not empty item.catName}"><span class="badge text-bg-light border">${item.catName}</span></c:if>
+    </div>
+    <h6 class="card-title mb-1">
+      <a class="stretched-link text-decoration-none text-dark" href="${ctx}/attraction/detail?id=${item.contentId}"><c:out value="${item.title}"/></a>
+    </h6>
+    <p class="card-text small text-muted text-truncate mb-0"><c:out value="${item.addr1}"/></p>
+  </div>
+  <div class="card-footer bg-white small text-muted d-flex justify-content-between">
+    <span><i class="bi bi-heart-fill text-danger"></i> ${item.favCount}</span>
+    <c:if test="${not empty item.distanceText}"><span><i class="bi bi-signpost-split"></i> ${item.distanceText}</span></c:if>
+  </div>
+</div>
